@@ -46,8 +46,8 @@ If your Markdown renderer doesn't support Mermaid, here's a plain-text fallback:
 			 |   \                     |  |                       |
 			 |    \                    |  |                       |
 			 v     \                   |  |                       |
-	+----------------+             |  |                  +----------------+
-	|   WorkManager  |-------------+  +------------------|      Hilt      |
+	+----------------+                 |  |              +----------------+
+	|   WorkManager  |-----------------+  +--------------|      Hilt      |
 	| (HiltWorker)   | enqueues/invokes                  | (DI provider)  |
 	+----------------+                                   +----------------+
 
