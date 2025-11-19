@@ -1,0 +1,20 @@
+# Gradle / build artifacts
+.gradle/
+# ignore build folders in modules
+**/build/
+
+# Ignore generated sources and kapt outputs
+**/build/generated/
+**/build/tmp/
+**/build/kapt3/
+**/build/kapt/
+
+# Android Studio
+/.idea/
+*.iml
+
+# Kotlin/Java caches
+.kotlinc/
+
+# macOS
+.DS_Store
