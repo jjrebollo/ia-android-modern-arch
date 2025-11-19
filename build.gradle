@@ -1,0 +1,28 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Use a Gradle plugin version compatible with Kotlin 1.9.x and
+        // Gradle 8.6.
+        classpath 'com.android.tools.build:gradle:8.13.1'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.10"
+        classpath "com.google.dagger:hilt-android-gradle-plugin:2.46.1"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Try to force a newer kotlinx-metadata-jvm to help annotation processors (kapt)
+// parse Kotlin 2.x metadata. This is experimental: processors (Room/Hilt)
+// may still embed their own version, but forcing here can sometimes resolve
+// the "Provided Metadata instance has version ..." failure during kapt.
+// Removed forced kotlinx-metadata-jvm resolution (was an experimental attempt
+// to make processors accept Kotlin 2.x metadata). Reverting to default
+// dependency resolution for compatibility with Kotlin 1.9.x.

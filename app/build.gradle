@@ -1,0 +1,110 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-kapt'
+    id 'com.google.dagger.hilt.android'
+}
+
+
+android {
+    namespace 'com.example.modernarch'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.modernarch"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+    // Use Hilt's test runner for androidTest so Hilt testing infrastructure (HiltTestApplication)
+    // is available during instrumentation tests.
+    testInstrumentationRunner "dagger.hilt.android.testing.HiltTestRunner"
+    }
+
+    buildFeatures {
+        compose true
+    }
+
+    composeOptions {
+        // Kotlin 2.x requires the Compose Compiler Gradle plugin; set extension to a compatible version.
+        // We'll start with a recent compose-compiler extension that commonly aligns with Kotlin 2.x.
+        // Use a Compose compiler extension compatible with Kotlin 1.9.x and
+        // Compose UI 1.5.3. 1.5.3 is a reasonable match for this setup.
+        kotlinCompilerExtensionVersion '1.5.3'
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    // Ensure Java compile tasks target Java 17 to match Kotlin jvmTarget and avoid
+    // the 'Inconsistent JVM Target Compatibility' error during kapt.
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packagingOptions {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.2'
+    implementation 'androidx.activity:activity-compose:1.8.0'
+
+    // Compose and Material3
+    implementation 'androidx.compose.ui:ui:1.5.3'
+    implementation 'androidx.compose.material3:material3:1.2.0'
+    implementation 'androidx.compose.ui:ui-tooling-preview:1.5.3'
+
+    // Android Material components for XML themes
+    implementation 'com.google.android.material:material:1.9.0'
+
+    // Navigation
+    implementation 'androidx.navigation:navigation-compose:2.7.0'
+    implementation 'androidx.hilt:hilt-navigation-compose:1.0.0'
+
+    // ViewModel + Compose
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2'
+
+    // Coroutines
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+
+    // Hilt (try a more recent version that may support Kotlin 2.x)
+    implementation 'com.google.dagger:hilt-android:2.48.1'
+    kapt 'com.google.dagger:hilt-compiler:2.48.1'
+
+    // Include Hilt testing helpers in the debug APK to ensure test runner & test application are available
+    debugImplementation 'com.google.dagger:hilt-android-testing:2.48.1'
+
+    // Room (reverted to a stable 2.6.x series known to work with Kotlin 1.9)
+    implementation 'androidx.room:room-runtime:2.6.1'
+    implementation 'androidx.room:room-ktx:2.6.1'
+    kapt 'androidx.room:room-compiler:2.6.1'
+
+    // WorkManager
+    implementation 'androidx.work:work-runtime-ktx:2.8.1'
+    // Hilt integration for WorkManager (allows Worker injection via HiltWorkerFactory)
+    implementation 'androidx.hilt:hilt-work:1.0.0'
+    kapt 'androidx.hilt:hilt-compiler:1.0.0'
+
+    // Testing (light)
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3'
+    // WorkManager testing and Hilt testing utilities for androidTest
+    androidTestImplementation 'androidx.work:work-testing:2.8.1'
+    androidTestImplementation 'com.google.dagger:hilt-android-testing:2.48.1'
+    kaptAndroidTest 'com.google.dagger:hilt-compiler:2.48.1'
+    kaptAndroidTest 'androidx.hilt:hilt-compiler:1.0.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4:1.5.3'
+
+    debugImplementation 'androidx.compose.ui:ui-tooling:1.5.3'
+}

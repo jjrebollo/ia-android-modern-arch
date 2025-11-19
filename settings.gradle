@@ -1,0 +1,17 @@
+// Provide plugin management so Gradle can resolve the Kotlin Compose plugin
+// compatible with Kotlin 2.x. We align the plugin version with the Kotlin
+// Gradle plugin version used in the root buildscript (2.2.20).
+pluginManagement {
+	repositories {
+		gradlePluginPortal()
+		google()
+		mavenCentral()
+	}
+	// Removed explicit kotlin.compose plugin version entry to let the
+	// Kotlin Gradle plugin and the Compose compiler extension manage
+	// Compose support. Module-level `plugins { id 'org.jetbrains.kotlin.plugin.compose' }`
+	// can be applied without a version when pluginManagement doesn't bind it.
+}
+
+rootProject.name = "ModernArchApp"
+include ":app"
