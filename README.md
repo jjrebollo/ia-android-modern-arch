@@ -14,52 +14,26 @@ ModernArchApp
 **Architecture Diagram**
 - The diagram below shows the high-level data and dependency flow (Mermaid for rendered preview; an ASCII fallback is provided for environments without Mermaid support).
 
-<!-- SVG diagram: use this when Mermaid preview isn't available in the editor -->
-<div align="center">
-	<svg width="760" height="220" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram">
-		<title>ModernArchApp high-level architecture</title>
-		<defs>
-			<marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
-				<path d="M0,0 L10,5 L0,10 z" fill="#111827" />
-			</marker>
-		</defs>
+```mermaid
+flowchart LR
+		UI[Presentation\nCompose + ViewModels]
+		Domain[Domain\nUseCases]
+		Data[Data Layer\nRoom + Repos]
+		Hilt[DI \nHilt]
+		Work[WorkManager\nHiltWorkerFactory]
 
-		<!-- Nodes -->
-		<rect x="28" y="20" rx="8" ry="8" width="180" height="56" fill="#f3f4f6" stroke="#111827" />
-		<text x="118" y="40" font-family="sans-serif" font-size="12" fill="#111827" text-anchor="middle">Presentation</text>
-		<text x="118" y="56" font-family="sans-serif" font-size="11" fill="#111827" text-anchor="middle">Compose + ViewModels</text>
+		UI -->|calls| Domain
+		Domain -->|reads/writes| Data
+		Hilt -->|provides| Data
+		Hilt -->|injects| UI
+		Hilt -->|injects| Domain
+		Hilt -->|provides| Work
+		Work -->|invokes| Domain
+		UI -->|enqueues| Work
 
-		<rect x="260" y="20" rx="8" ry="8" width="180" height="56" fill="#f3f4f6" stroke="#111827" />
-		<text x="350" y="40" font-family="sans-serif" font-size="12" fill="#111827" text-anchor="middle">Domain</text>
-		<text x="350" y="56" font-family="sans-serif" font-size="11" fill="#111827" text-anchor="middle">UseCases</text>
-
-		<rect x="492" y="20" rx="8" ry="8" width="180" height="56" fill="#f3f4f6" stroke="#111827" />
-		<text x="582" y="40" font-family="sans-serif" font-size="12" fill="#111827" text-anchor="middle">Data Layer</text>
-		<text x="582" y="56" font-family="sans-serif" font-size="11" fill="#111827" text-anchor="middle">Room + Repos</text>
-
-		<!-- Hilt and WorkManager boxes -->
-		<rect x="150" y="120" rx="8" ry="8" width="180" height="56" fill="#e6eef8" stroke="#1f6feb" />
-		<text x="240" y="142" font-family="sans-serif" font-size="12" fill="#0b3d91" text-anchor="middle">WorkManager</text>
-		<text x="240" y="158" font-family="sans-serif" font-size="11" fill="#0b3d91" text-anchor="middle">HiltWorkerFactory</text>
-
-		<rect x="430" y="120" rx="8" ry="8" width="180" height="56" fill="#fff4e6" stroke="#b85c00" />
-		<text x="520" y="142" font-family="sans-serif" font-size="12" fill="#6b3c00" text-anchor="middle">Hilt</text>
-		<text x="520" y="158" font-family="sans-serif" font-size="11" fill="#6b3c00" text-anchor="middle">DI provider</text>
-
-		<!-- Arrows -->
-		<line x1="208" y1="48" x2="260" y2="48" stroke="#111827" stroke-width="1.5" marker-end="url(#arrow)" />
-		<line x1="440" y1="48" x2="492" y2="48" stroke="#111827" stroke-width="1.5" marker-end="url(#arrow)" />
-		<line x1="320" y1="76" x2="320" y2="120" stroke="#111827" stroke-width="1.2" marker-end="url(#arrow)" />
-		<line x1="240" y1="76" x2="240" y2="120" stroke="#111827" stroke-width="1.2" marker-end="url(#arrow)" />
-		<line x1="350" y1="142" x2="430" y2="142" stroke="#111827" stroke-width="1.2" marker-end="url(#arrow)" />
-		<line x1="350" y1="142" x2="240" y2="120" stroke="#111827" stroke-width="1.2" marker-end="url(#arrow)" />
-
-		<!-- UI enqueues Work -->
-		<line x1="118" y1="76" x2="240" y2="120" stroke="#111827" stroke-width="1.2" marker-end="url(#arrow)" />
-
-	</svg>
-</div>
-
+	classDef layer fill:#f3f4f6,stroke:#111827,stroke-width:1px;
+	class UI,Domain,Data,Hilt,Work layer;
+```
 
 If your Markdown renderer doesn't support Mermaid, here's a plain-text fallback:
 
